@@ -1,0 +1,17 @@
+{
+  "name": "mintex",
+  "displayName": "mintex",
+  "description": "Write explanations for your functions and see when they are outdated.",
+  "icon": "icon.png",
+  "publisher": "your-publisher-id",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "capabilities": { "untrustedWorkspaces": { "supported": true } },
+  "contributes": {
+    "commands": [{ "command": "mintex.show", "title": "mintex: Explain this function" }]
+  },
+  "license": "MIT"
+}

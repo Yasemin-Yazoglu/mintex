@@ -1,0 +1,35 @@
+// Run with a stand-in for the VS Code API: NODE_PATH=<dir with vscode.js> node test.js
+const assert = require('assert');
+const fs = require('fs');
+const vscode = require('vscode');
+const h = vscode.h;
+fs.rmSync('/tmp/n/w', { recursive: true, force: true });
+fs.mkdirSync('/tmp/n/w', { recursive: true });
+require('./extension').activate({ subscriptions: [] });
+const wait = () => new Promise((r) => setTimeout(r, 500));
+const popup = async () => (await h.hover.provideHover(h.doc, {})).c.v;
+(async () => {
+  h.on.sel({ textEditor: h.editor, kind: 2, selections: [{ isEmpty: false, start: { line: 0 } }] });
+  await wait();
+  assert((await popup()).includes('Add explanation'));
+  const t = { root: '/tmp/n/w', file: 'sum.ts', name: 'sum', uri: 'u' };
+  await h.commands['mintex.open'](t);
+  h.send({ action: 'save', text: 'Adds two numbers.' });
+  await wait();
+  assert((await popup()).includes('Adds two numbers.'));
+  h.lines[1] = '  return a - b;';
+  h.on.saved();
+  await wait();
+  assert.strictEqual(h.decos.length, 1);
+  await h.commands['mintex.approve']({ ...t, key: 'sum.ts#sum' });
+  assert.strictEqual(h.decos.length, 0);
+  await h.commands['mintex.delete']({ ...t, key: 'sum.ts#sum' });
+  assert((await popup()).includes('No explanation yet'));
+  fs.writeFileSync('/tmp/n/w/mintex.json', '<<<<');
+  h.send({ action: 'save', text: 'x' });
+  await wait();
+  assert(h.error.includes('not valid JSON'));
+  assert.strictEqual(fs.readFileSync('/tmp/n/w/mintex.json', 'utf8'), '<<<<');
+  console.log('ok');
+  process.exit(0);
+})().catch((e) => { console.error(e, h.error); process.exit(1); });
