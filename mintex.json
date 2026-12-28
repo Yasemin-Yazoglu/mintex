@@ -1,0 +1,70 @@
+{
+  "extension.js#activate": {
+    "text": "Starts the extension when VS Code loads it. It sets up the popup, panel, commands and warning markers.",
+    "code_hash": "71e415ebbfe77de7"
+  },
+  "extension.js#activate.change": {
+    "text": "Saves, approves or deletes an explanation and then refreshes the markers. Deleting asks for confirmation first.",
+    "code_hash": "98b717fb0ca4d526"
+  },
+  "extension.js#activate.hover.provideHover": {
+    "text": "Builds the popup with the explanation, the outdated warning and the action links.",
+    "code_hash": "b247c58a015b77a7"
+  },
+  "extension.js#activate.mark": {
+    "text": "Adds a ⚠ marker in one editor behind every function whose explanation is outdated.",
+    "code_hash": "71c013e188cb1b8f"
+  },
+  "extension.js#activate.markAll": {
+    "text": "Refreshes the markers in all visible editors.",
+    "code_hash": "7715930d220a9ba8"
+  },
+  "extension.js#activate.open": {
+    "text": "Opens the side panel for a function, reusing it if it already exists.",
+    "code_hash": "d05b4a8778cd9e60"
+  },
+  "extension.js#activate.render": {
+    "text": "Fills the side panel with the current explanation, a text field and buttons.",
+    "code_hash": "cd2d4acfc0fbc8d0"
+  },
+  "extension.js#activate.run": {
+    "text": "Runs an action and shows any failure as a VS Code error message.",
+    "code_hash": "a7ae320cdea1b7da"
+  },
+  "extension.js#activate.show": {
+    "text": "Remembers the double-clicked word and opens the popup on it.",
+    "code_hash": "7b7488db064f63d0"
+  },
+  "extension.js#codeOf": {
+    "text": "Returns the source code of a symbol as whole lines. This text is what gets compared to detect changes.",
+    "code_hash": "395cbb0b94e24b91"
+  },
+  "extension.js#escapeHtml": {
+    "text": "Makes text safe to insert into the panel's HTML, so an explanation can't inject markup.",
+    "code_hash": "7f97cf8834253b01"
+  },
+  "extension.js#functionsOf": {
+    "text": "Asks the installed language extension for all symbols in a file and returns the functions, including nested ones. Nested names are joined with a dot, such as activate.render.",
+    "code_hash": "fb0abf509e957199"
+  },
+  "extension.js#isFunction": {
+    "text": "Decides whether a symbol can have an explanation: functions, methods, constructors, classes, and variables holding an arrow function, memo or forwardRef.",
+    "code_hash": "efff41af09a28574"
+  },
+  "extension.js#namedAt": {
+    "text": "Finds the function whose name is at a given position.",
+    "code_hash": "ef665c937f4a2751"
+  },
+  "extension.js#reload": {
+    "text": "Reads a function's current code again, so that saving or approving never uses an outdated version.",
+    "code_hash": "9a564920fcba552b"
+  },
+  "extension.js#resolve": {
+    "text": "Finds the function behind a double-clicked word, either declared right there or defined elsewhere. This way, usages and the definition share one explanation.",
+    "code_hash": "f9e8e5b2e404cdf9"
+  },
+  "extension.js#target": {
+    "text": "Collects what's needed to work with one function: workspace folder, file, name, code and the key under which its explanation is stored.",
+    "code_hash": "0d5ee996305b5334"
+  }
+}
